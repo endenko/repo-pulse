@@ -1,0 +1,12 @@
+{
+  "name": "repo-pulse",
+  "version": "1.0.0",
+  "description": "RepoPulse — dashboard sức khỏe repo GitHub (realtime + offline snapshot)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8080",
+    "snapshot": "node scripts/snapshot.mjs"
+  },
+  "license": "MIT"
+}

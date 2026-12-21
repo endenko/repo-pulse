@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RepoPulse — dashboard sức khỏe repo GitHub (star, fork, issue, ngôn ngữ, license) — realtime + offline.">
+<title>RepoPulse — Sức khỏe repo GitHub</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-ico">🧭</span><div><h1>RepoPulse</h1><p>Dashboard sức khỏe repo GitHub — thời gian thật &amp; offline</p></div></div>
+    <div class="mode-chip" id="modeChip">—</div>
+  </header>
+
+  <div class="search-row">
+    <input id="repoInput" type="text" placeholder="owner/repo — vd: tensorflow/tensorflow" autocomplete="off" spellcheck="false" aria-label="Tên repo">
+    <button class="btn btn-primary" id="loadBtn" type="button">Xem</button>
+  </div>
+
+  <div class="chips" id="quickChips" aria-label="Repo hay xem"></div>
+
+  <section class="repo-head" id="repoHead" hidden>
+    <div class="repo-title-row">
+      <h2 id="repoName">—</h2>
+      <a class="gh-link" id="ghLink" href="#" target="_blank" rel="noopener">⭐ Mở trên GitHub</a>
+    </div>
+    <p class="repo-desc" id="repoDesc">—</p>
+    <div class="repo-meta" id="repoMeta"></div>
+  </section>
+
+  <section class="cards" id="cards">
+    <div class="card stat"><div class="stat-ico">⭐</div><div class="stat-label">Star</div><div class="stat-val" id="cStars">—</div><div class="stat-sub" id="cStarsSub"></div></div>
+    <div class="card stat"><div class="stat-ico">🍴</div><div class="stat-label">Fork</div><div class="stat-val" id="cForks">—</div><div class="stat-sub" id="cForksSub"></div></div>
+    <div class="card stat"><div class="stat-ico">⚠</div><div class="stat-label">Issues</div><div class="stat-val" id="cIssues">—</div><div class="stat-sub" id="cIssuesSub"></div></div>
+    <div class="card stat"><div class="stat-ico">🩺</div><div class="stat-label">Điểm khỏe</div><div class="stat-val health" id="cHealth">—</div><div class="stat-sub" id="cHealthSub"></div></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h3 class="card-title">📊 Ngôn ngữ</h3>
+      <div id="langBars" class="lang-bars"></div>
+      <p class="muted" id="langNote"></p>
+    </section>
+    <section class="card">
+      <h3 class="card-title">📌 Thông tin</h3>
+      <dl class="kv" id="kvList"></dl>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3 class="card-title">🏷️ Topics</h3>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section class="card activities">
+    <h3 class="card-title">🕒 Đường tròn hoạt động</h3>
+    <div class="activity">
+      <div class="ring-wrap">
+        <svg id="activityRing" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Đường tròn hoạt động">
+          <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>
+          <circle id="ringFg" cx="70" cy="70" r="58" fill="none" stroke="#4dd8ff" stroke-width="12" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="364" stroke-dashoffset="364"/>
+        </svg>
+        <div class="ring-text" id="ringText">—</div>
+      </div>
+      <div class="activity-info" id="activityInfo"></div>
+    </div>
+  </section>
+
+  <p class="foot">Dữ liệu từ GitHub REST API. Nếu Offline, trang dùng snapshot đã nhúng. <b>Không lưu token</b>.</p>
+</div>
+
+<footer id="toast" class="toast" role="status"></footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
